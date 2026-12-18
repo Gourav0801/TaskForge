@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/job.handlers.test.js",
     "start": "node src/worker.js",
     "dev": "nodemon src/worker.js"
   },

@@ -9,3 +9,5 @@ coverage/
 .vscode/
 .DS_Store
 Thumbs.db
+.env.docker
+**/.env.docker

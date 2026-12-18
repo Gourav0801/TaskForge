@@ -124,7 +124,7 @@ const startServer = async () => {
 
         historyTimer = startHistorySync();
 
-        httpServer.listen(PORT, "127.0.0.1", () => {
+        httpServer.listen(PORT, "0.0.0.0", () => {
             console.log(
                 `TaskForge server running on port ${PORT}`
             );

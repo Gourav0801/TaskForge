@@ -1,0 +1,49 @@
+services:
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    env_file:
+      - ./backend/.env.docker
+
+    ports:
+      - "127.0.0.1:5000:5000"
+
+    depends_on:
+      - redis
+      - mongodb
+
+    restart: on-failure
+
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+
+    env_file:
+      - ./worker/.env.docker
+
+    depends_on:
+      - redis
+      - mongodb
+
+    restart: on-failure
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+      args:
+        VITE_API_URL: http://127.0.0.1:5000
+        VITE_SOCKET_URL: http://127.0.0.1:5000
+
+    ports:
+      - "127.0.0.1:5173:80"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
