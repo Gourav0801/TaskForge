@@ -14,13 +14,8 @@ const jobQueue = new Queue("taskforge-jobs", {
             delay: 2000
         },
 
-        removeOnComplete: {
-            count: 1000
-        },
-
-        removeOnFail: {
-            count: 1000
-        }
+        removeOnComplete: false,
+        removeOnFail: false
     }
 });
 

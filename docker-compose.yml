@@ -10,5 +10,18 @@ services:
       - redis_data:/data
     restart: unless-stopped
 
+  mongodb:
+    image: mongodb/mongodb-community-server:8.0-ubi9-slim
+    container_name: taskforge-mongodb
+    ports:
+      - "127.0.0.1:27018:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
 volumes:
   redis_data:
+  mongo_data:
