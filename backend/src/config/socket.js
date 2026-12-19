@@ -6,8 +6,9 @@ const initSocket = httpServer => {
 
     const allowedOrigins = [
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ];
+        "http://127.0.0.1:5173",
+        process.env.APP_ORIGIN
+    ].filter(Boolean);
 
     const io = new Server(httpServer, {
 

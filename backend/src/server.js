@@ -28,6 +28,11 @@ import {
 import initQueueEvents from "./services/queueEvents.service.js";
 
 const app = express();
+
+if (process.env.TRUST_PROXY === "1") {
+    app.set("trust proxy", 1);
+}
+
 app.use(helmet());
 const PORT = process.env.PORT || 5000;
 
@@ -43,8 +48,9 @@ let shuttingDown = false;
 app.use(cors({
     origin: [
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ]
+        "http://127.0.0.1:5173",
+        process.env.APP_ORIGIN
+    ].filter(Boolean)
 }));
 
 app.use(express.json({ limit: "32kb" }));
