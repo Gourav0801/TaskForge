@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import {
@@ -14,6 +13,7 @@ function WorkerMonitor() {
 
     const [data, setData] = useState(null);
     const [error, setError] = useState("");
+    const [filter, setFilter] = useState("online");
 
     useEffect(() => {
 
@@ -55,6 +55,12 @@ function WorkerMonitor() {
         };
 
     }, []);
+
+    const filteredWorkers =
+        data?.workers.filter(worker =>
+            filter === "all" ||
+            worker.status === filter
+        ) || [];
 
     return (
         <section className="panel">
@@ -103,7 +109,7 @@ function WorkerMonitor() {
                                 className="worker-offline"
                             />
 
-                            <span>Offline</span>
+                            <span>Offline (24h)</span>
                             <strong>{data.offlineWorkers}</strong>
                         </div>
 
@@ -116,28 +122,73 @@ function WorkerMonitor() {
 
                     </div>
 
-                    {data.workers.length === 0 && (
+                    <div
+                        className="worker-filter-bar"
+                        role="group"
+                        aria-label="Filter workers"
+                    >
+
+                        <button
+                            type="button"
+                            className={`worker-filter-button ${
+                                filter === "online" ? "active" : ""
+                            }`}
+                            aria-pressed={filter === "online"}
+                            onClick={() => setFilter("online")}
+                        >
+                            Online ({data.onlineWorkers})
+                        </button>
+
+                        <button
+                            type="button"
+                            className={`worker-filter-button ${
+                                filter === "offline" ? "active" : ""
+                            }`}
+                            aria-pressed={filter === "offline"}
+                            onClick={() => setFilter("offline")}
+                        >
+                            Offline ({data.offlineWorkers})
+                        </button>
+
+                        <button
+                            type="button"
+                            className={`worker-filter-button ${
+                                filter === "all" ? "active" : ""
+                            }`}
+                            aria-pressed={filter === "all"}
+                            onClick={() => setFilter("all")}
+                        >
+                            All ({data.totalWorkers})
+                        </button>
+
+                    </div>
+
+                    {filteredWorkers.length === 0 && (
                         <p className="empty-state">
-                            No registered workers.
+
+                            {filter === "online"
+                                ? "No workers are currently online."
+                                : filter === "offline"
+                                    ? "No offline workers in the last 24 hours."
+                                    : "No registered workers."}
+
                         </p>
                     )}
 
                     <div className="workers-grid">
 
-                        {data.workers.map(worker => {
+                        {filteredWorkers.map(worker => {
 
                             const online =
                                 worker.status === "online";
 
                             const usage =
                                 online && worker.concurrency > 0
-
                                     ? Math.min(
                                         100,
                                         worker.activeJobs /
                                         worker.concurrency * 100
                                     )
-
                                     : 0;
 
                             return (
@@ -175,9 +226,7 @@ function WorkerMonitor() {
 
                                         <strong>
                                             {online
-
                                                 ? `${worker.activeJobs}/${worker.concurrency}`
-
                                                 : "Unavailable"}
                                         </strong>
 
@@ -199,7 +248,7 @@ function WorkerMonitor() {
 
                                         {new Date(
                                             worker.lastSeen
-                                        ).toLocaleTimeString()}
+                                        ).toLocaleString()}
 
                                     </div>
 
